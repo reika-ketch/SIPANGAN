@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPANGAN - Sistem Informasi Pemantauan Harga Pangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+  <div id="loginScreen">
+    <div class="login-card">
+      <h1 class="login-title">SIPANGAN</h1>
+      <p class="login-subtitle">Sistem Informasi Pemantauan Harga Pangan</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="inputUsername" class="form-label">Username</label>
+          <input type="text" id="inputUsername" name="username" class="form-input" placeholder="Masukkan username" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="inputPassword" class="form-label">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="inputPassword" name="password" class="form-input" placeholder="Masukkan password" required autocomplete="current-password">
+            <button type="button" id="btnTogglePassword" class="btn-toggle-password" aria-label="Tampilkan password">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="loginError" class="login-error hidden"></div>
+
+        <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+      </form>
+
+      <p class="login-hint">Gunakan akun simulasi: <strong>admin</strong> / <strong>admin123</strong></p>
+    </div>
+  </div>
+
+  <div id="appLayout" class="hidden">
+    <aside id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">SIPANGAN</div>
+        <div class="brand-subtitle">Pemantauan Harga Pangan</div>
+      </div>
+
+      <nav class="sidebar-menu" aria-label="Menu utama">
+        <a href="#dashboard" id="nav-dashboard" class="nav-link active" data-page="dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9"></rect>
+            <rect x="14" y="3" width="7" height="5"></rect>
+            <rect x="14" y="12" width="7" height="9"></rect>
+            <rect x="3" y="16" width="7" height="5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#pasar" id="nav-pasar" class="nav-link" data-page="pasar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l1.5-6h15L21 9"></path>
+            <path d="M3 9v11h18V9"></path>
+            <path d="M3 9h18"></path>
+            <path d="M9 20v-6h6v6"></path>
+          </svg>
+          <span>Data Pasar</span>
+        </a>
+
+        <a href="#komoditas" id="nav-komoditas" class="nav-link" data-page="komoditas">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2h9l5 5v15H6z"></path>
+            <path d="M15 2v5h5"></path>
+            <path d="M9 13h6"></path>
+            <path d="M9 17h6"></path>
+          </svg>
+          <span>Data Komoditas</span>
+        </a>
+
+        <a href="#satuan" id="nav-satuan" class="nav-link" data-page="satuan">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h18"></path>
+            <path d="M6 8v8"></path>
+            <path d="M12 6v12"></path>
+            <path d="M18 8v8"></path>
+          </svg>
+          <span>Data Satuan</span>
+        </a>
+
+        <a href="#harga" id="nav-harga" class="nav-link" data-page="harga">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20"></path>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span>Input Harga</span>
+        </a>
+
+        <a href="#riwayat" id="nav-riwayat" class="nav-link" data-page="riwayat">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Riwayat Harga</span>
+        </a>
+
+        <a href="#import" id="nav-import" class="nav-link" data-page="import">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Import Data</span>
+        </a>
+
+        <a href="#laporan" id="nav-laporan" class="nav-link" data-page="laporan">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span>Laporan</span>
+        </a>
+
+        <a href="#pengaturan" id="nav-pengaturan" class="nav-link" data-page="pengaturan">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Pengaturan</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btnLogout" class="btn-logout-sidebar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="app-header">
+        <div class="header-left">
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <span class="user-info">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"></path>
+            </svg>
+            <span>Admin</span>
+          </span>
+        </div>
+      </header>
+
+      <main id="appContent">
+        <section id="page-dashboard" class="page-section" data-page="dashboard">
+          <div id="dashboardContent"></div>
+        </section>
+
+        <section id="page-pasar" class="page-section hidden" data-page="pasar">
+          <div id="pasarContent"></div>
+        </section>
+
+        <section id="page-komoditas" class="page-section hidden" data-page="komoditas">
+          <div id="komoditasContent"></div>
+        </section>
+
+        <section id="page-satuan" class="page-section hidden" data-page="satuan">
+          <div id="satuanContent"></div>
+        </section>
+
+        <section id="page-harga" class="page-section hidden" data-page="harga">
+          <div id="hargaContent"></div>
+        </section>
+
+        <section id="page-riwayat" class="page-section hidden" data-page="riwayat">
+          <div id="riwayatContent"></div>
+        </section>
+
+        <section id="page-import" class="page-section hidden" data-page="import">
+          <div id="importContent"></div>
+        </section>
+
+        <section id="page-laporan" class="page-section hidden" data-page="laporan">
+          <div id="laporanContent"></div>
+        </section>
+
+        <section id="page-pengaturan" class="page-section hidden" data-page="pengaturan">
+          <div id="pengaturanContent"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modalPasar" role="dialog" aria-modal="true" aria-labelledby="modalPasarTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalPasarTitle">Tambah Pasar</h3>
+        <button type="button" class="modal-close" data-close-modal="modalPasar" aria-label="Tutup">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="formPasar" novalidate>
+        <input type="hidden" id="pasarId">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="pasarNama" class="form-label">Nama Pasar</label>
+            <input type="text" id="pasarNama" class="form-input" required>
+            <span class="form-error-message hidden" data-error-for="pasarNama"></span>
+          </div>
+          <div class="form-group">
+            <label for="pasarAlamat" class="form-label">Alamat</label>
+            <textarea id="pasarAlamat" class="form-textarea" required></textarea>
+            <span class="form-error-message hidden" data-error-for="pasarAlamat"></span>
+          </div>
+          <div class="form-group">
+            <label for="pasarKecamatan" class="form-label">Kecamatan</label>
+            <select id="pasarKecamatan" class="form-select" required>
+              <option value="">-- Pilih Kecamatan --</option>
+            </select>
+            <span class="form-error-message hidden" data-error-for="pasarKecamatan"></span>
+          </div>
+          <div class="form-group">
+            <label for="pasarStatus" class="form-label">Status</label>
+            <select id="pasarStatus" class="form-select" required>
+              <option value="Aktif">Aktif</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+            <span class="form-error-message hidden" data-error-for="pasarStatus"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="modalPasar">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modalKomoditas" role="dialog" aria-modal="true" aria-labelledby="modalKomoditasTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalKomoditasTitle">Tambah Komoditas</h3>
+        <button type="button" class="modal-close" data-close-modal="modalKomoditas" aria-label="Tutup">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="formKomoditas" novalidate>
+        <input type="hidden" id="komoditasId">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="komoditasNama" class="form-label">Nama Komoditas</label>
+            <input type="text" id="komoditasNama" class="form-input" required>
+            <span class="form-error-message hidden" data-error-for="komoditasNama"></span>
+          </div>
+          <div class="form-group">
+            <label for="komoditasKategori" class="form-label">Kategori</label>
+            <select id="komoditasKategori" class="form-select" required>
+              <option value="">-- Pilih Kategori --</option>
+            </select>
+            <span class="form-error-message hidden" data-error-for="komoditasKategori"></span>
+          </div>
+          <div class="form-group">
+            <label for="komoditasSatuan" class="form-label">Satuan</label>
+            <select id="komoditasSatuan" class="form-select" required>
+              <option value="">-- Pilih Satuan --</option>
+            </select>
+            <span class="form-error-message hidden" data-error-for="komoditasSatuan"></span>
+          </div>
+          <div class="form-group">
+            <label for="komoditasStatus" class="form-label">Status</label>
+            <select id="komoditasStatus" class="form-select" required>
+              <option value="Aktif">Aktif</option>
+              <option value="Nonaktif">Nonaktif</option>
+            </select>
+            <span class="form-error-message hidden" data-error-for="komoditasStatus"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="modalKomoditas">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modalSatuan" role="dialog" aria-modal="true" aria-labelledby="modalSatuanTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalSatuanTitle">Tambah Satuan</h3>
+        <button type="button" class="modal-close" data-close-modal="modalSatuan" aria-label="Tutup">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="formSatuan" novalidate>
+        <input type="hidden" id="satuanId">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="satuanNama" class="form-label">Nama Satuan</label>
+            <input type="text" id="satuanNama" class="form-input" required>
+            <span class="form-error-message hidden" data-error-for="satuanNama"></span>
+          </div>
+          <div class="form-group">
+            <label for="satuanSimbol" class="form-label">Simbol</label>
+            <input type="text" id="satuanSimbol" class="form-input" required>
+            <span class="form-error-message hidden" data-error-for="satuanSimbol"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="modalSatuan">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modalHarga" role="dialog" aria-modal="true" aria-labelledby="modalHargaTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modalHargaTitle">Tambah Harga</h3>
+        <button type="button" class="modal-close" data-close-modal="modalHarga" aria-label="Tutup">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="formHarga" novalidate>
+        <input type="hidden" id="hargaId">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="hargaPasar" class="form-label">Pasar</label>
+            <select id="hargaPasar" class="form-select" required>
+              <option value="">-- Pilih Pasar --</option>
+            </select>
+            <span class="form-error-message hidden" data-error-for="hargaPasar"></span>
+          </div>
+          <div class="form-group">
+            <label for="hargaKomoditas" class="form-label">Komoditas</label>
+            <select id="hargaKomoditas" class="form-select" required>
+              <option value="">-- Pilih Komoditas --</option>
+            </select>
+            <span class="form-error-message hidden" data-error-for="hargaKomoditas"></span>
+          </div>
+          <div class="form-group">
+            <label for="hargaTanggal" class="form-label">Tanggal</label>
+            <input type="date" id="hargaTanggal" class="form-input" required>
+            <span class="form-error-message hidden" data-error-for="hargaTanggal"></span>
+          </div>
+          <div class="form-group">
+            <label for="hargaSatuan" class="form-label">Satuan</label>
+            <select id="hargaSatuan" class="form-select" required>
+              <option value="">-- Pilih Satuan --</option>
+            </select>
+            <span class="form-error-message hidden" data-error-for="hargaSatuan"></span>
+          </div>
+          <div class="form-group">
+            <label for="hargaNominal" class="form-label">Harga</label>
+            <input type="number" id="hargaNominal" class="form-input" min="1" step="1" required>
+            <span class="form-error-message hidden" data-error-for="hargaNominal"></span>
+          </div>
+          <div class="form-group">
+            <label for="hargaCatatan" class="form-label">Catatan</label>
+            <textarea id="hargaCatatan" class="form-textarea" placeholder="Opsional"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="modalHarga">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <script src="assets/js/data/constants.js"></script>
+  <script src="assets/js/data/seedData.js"></script>
+  <script src="assets/js/utils/formatter.js"></script>
+  <script src="assets/js/utils/validator.js"></script>
+  <script src="assets/js/utils/helpers.js"></script>
+  <script src="assets/js/utils/idGenerator.js"></script>
+  <script src="assets/js/services/storageService.js"></script>
+  <script src="assets/js/services/pasarService.js"></script>
+  <script src="assets/js/services/komoditasService.js"></script>
+  <script src="assets/js/services/satuanService.js"></script>
+  <script src="assets/js/services/hargaService.js"></script>
+  <script src="assets/js/services/chartService.js"></script>
+  <script src="assets/js/services/pdfService.js"></script>
+  <script src="assets/js/services/exportService.js"></script>
+  <script src="assets/js/services/importService.js"></script>
+  <script src="assets/js/core/state.js"></script>
+  <script src="assets/js/core/auth.js"></script>
+  <script src="assets/js/core/navigation.js"></script>
+  <script src="assets/js/modules/dashboard.js"></script>
+  <script src="assets/js/modules/pasar.js"></script>
+  <script src="assets/js/modules/komoditas.js"></script>
+  <script src="assets/js/modules/satuan.js"></script>
+  <script src="assets/js/modules/harga.js"></script>
+  <script src="assets/js/modules/riwayat.js"></script>
+  <script src="assets/js/modules/import.js"></script>
+  <script src="assets/js/modules/laporan.js"></script>
+  <script src="assets/js/modules/pengaturan.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
