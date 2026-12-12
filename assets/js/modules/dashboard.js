@@ -105,48 +105,51 @@ function renderCharts() {
 
   if (listKomoditas.length === 0 || listHarga.length === 0) return;
 
-  // Ambil komoditas pertama sebagai sampel data
   const komoditasSampel = listKomoditas[0];
-  
-  // --- 1. GRAFIK TREN (LINE CHART) ---
-  let hargaSampel = listHarga.filter((h) => h.komoditasId === komoditasSampel.id);
-  // Urutkan dari tanggal terlama ke terbaru
-  hargaSampel.sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
+  const hargaKomoditasSampel = listHarga
+    .filter((h) => h.komoditasId === komoditasSampel.id)
+    .sort((a, b) => (a.tanggal < b.tanggal ? -1 : a.tanggal > b.tanggal ? 1 : 0));
 
-  if (hargaSampel.length > 0) {
-    const labelsTren = hargaSampel.map((h) => window.formatTanggal ? window.formatTanggal(h.tanggal) : h.tanggal);
-    const dataTren = hargaSampel.map((h) => Number(h.harga) || 0);
+  if (hargaKomoditasSampel.length > 0) {
+    const labelsTren = hargaKomoditasSampel.map((h) =>
+      window.formatTanggal ? window.formatTanggal(h.tanggal) : h.tanggal
+    );
+    const dataTren = hargaKomoditasSampel.map((h) => Number(h.harga) || 0);
 
     dashboardChartTren = window.chartService.renderLineChart(
-      "chartTren", 
-      labelsTren, 
-      dataTren, 
+      "chartTren",
+      labelsTren,
+      dataTren,
       "Harga " + komoditasSampel.nama
     );
   }
 
-  // --- 2. GRAFIK PERBANDINGAN PASAR (BAR CHART) ---
-  // Ambil data untuk komoditas sampel
-  let dataPasarChart = listHarga.filter((h) => h.komoditasId === komoditasSampel.id);
-  
-  if (dataPasarChart.length > 0) {
-    // Urutkan dari tanggal terbaru (descending)
-    dataPasarChart.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
-    
-    // Ambil tanggal terbaru dari komoditas ini
-    const tanggalTerbaru = dataPasarChart[0].tanggal;
-    
-    // Filter hanya untuk tanggal terbaru tersebut (jadi kita bandingin harga antar pasar di hari yang sama)
-    const dataHariIni = dataPasarChart.filter(h => h.tanggal === tanggalTerbaru);
-    
-    const labelsPasar = dataHariIni.map((h) => h.namaPasar || "-");
-    const dataPasar = dataHariIni.map((h) => Number(h.harga) || 0);
+  const tanggalTerakhir = listHarga.reduce((max, h) => {
+    return h.tanggal && h.tanggal > max ? h.tanggal : max;
+  }, "");
+
+  const hargaTerbaru = listHarga.filter((h) => h.tanggal === tanggalTerakhir);
+
+  const komoditasPrioritas = hargaTerbaru.find((h) =>
+    (h.namaKomoditas || "").toLowerCase().includes("beras")
+  );
+  const komoditasPerbandingan = komoditasPrioritas
+    ? komoditasPrioritas.namaKomoditas
+    : listKomoditas[0].nama;
+
+  const dataPerbandingan = hargaTerbaru.filter(
+    (h) => h.namaKomoditas === komoditasPerbandingan
+  );
+
+  if (dataPerbandingan.length > 0) {
+    const labelsPasar = dataPerbandingan.map((h) => h.namaPasar || "-");
+    const dataPasar = dataPerbandingan.map((h) => Number(h.harga) || 0);
 
     dashboardChartPasar = window.chartService.renderBarChart(
       "chartPasar",
       labelsPasar,
       dataPasar,
-      "Harga " + komoditasSampel.nama + " (" + window.formatTanggal(tanggalTerbaru) + ")"
+      "Harga " + komoditasPerbandingan
     );
   }
 }
@@ -160,13 +163,12 @@ function renderLatestPrices() {
   if (listHarga.length === 0) {
     tbody.innerHTML = `
       <tr class="empty-row">
-        <td colspan="5" class="text-center">Belum ada data harga.</td>
+        <td colspan="5">Belum ada data harga.</td>
       </tr>
     `;
     return;
   }
 
-  // Ambil 5 data teratas (asumsi sudah disortir di service, kalau belum bisa ditambah sort di sini)
   const terbaru = listHarga.slice(0, 5);
 
   tbody.innerHTML = terbaru
@@ -178,7 +180,7 @@ function renderLatestPrices() {
           <td>${tanggal}</td>
           <td>${h.namaPasar || "-"}</td>
           <td>${h.namaKomoditas || "-"}</td>
-          <td class="col-currency text-right font-mono">${harga}</td>
+          <td class="col-currency">${harga}</td>
           <td>${h.satuan || "-"}</td>
         </tr>
       `;
