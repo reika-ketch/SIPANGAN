@@ -113,6 +113,7 @@ body {
   flex: 1;
   padding: var(--space-xl);
   overflow-y: auto;
+  min-height: 0;
 }
 
 .page-section {
