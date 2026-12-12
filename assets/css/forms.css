@@ -234,3 +234,60 @@
     grid-column: span 1;
   }
 }
+
+/* ============================================
+   PERBAIKAN IKON PASSWORD (IKON MATA)
+   ============================================ */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-group input {
+  width: 100%;
+  padding-right: 40px !important; /* Biar teks nggak nabrak ikon */
+}
+
+#btnTogglePassword, 
+.input-toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%); /* Nempel pas di tengah kanan */
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   PERBAIKAN IKON SEARCH (PAKSA)
+   ============================================ */
+/* Kita paksa padding kiri buat semua input search berdasarkan ID-nya */
+#searchPasar,
+#searchKomoditas,
+#searchSatuan,
+#searchHarga {
+  padding-left: 38px !important;
+}
+
+/* Pastikan wrapper-nya relative, apapun nama class-nya */
+.search-bar,
+.form-group:has(svg) {
+  position: relative;
+}
+
+/* Posisi ikon search */
+.search-icon,
+.form-group > svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-text-muted);
+}
