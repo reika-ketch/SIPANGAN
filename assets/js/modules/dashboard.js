@@ -20,13 +20,11 @@ function renderCharts() {
     dashboardChartTren = window.chartService.renderLineChart("chartTren", labelsTren, dataTren, "Harga " + namaKomoditasSampel);
   }
 
-  // --- 2. GRAFIK PERBANDINGAN PASAR (Anti-Gagal) ---
-  // Kita cari komoditas mana yang punya data terbanyak di database
+  // --- 2. GRAFIK PERBANDINGAN PASAR ---
+  // Cari komoditas yang datanya paling banyak
   const hitungKomoditas = {};
   listHarga.forEach(h => {
-    if (!hitungKomoditas[h.komoditasId]) {
-      hitungKomoditas[h.komoditasId] = { count: 0, nama: h.namaKomoditas };
-    }
+    if (!hitungKomoditas[h.komoditasId]) hitungKomoditas[h.komoditasId] = { count: 0, nama: h.namaKomoditas };
     hitungKomoditas[h.komoditasId].count++;
   });
 
@@ -42,30 +40,28 @@ function renderCharts() {
     }
   }
 
-  // Ambil semua data dari komoditas terbanyak tersebut
-  const dataKomoditasTerbanyak = listHarga.filter(h => h.komoditasId === idKomoditasTerbanyak);
+  // Ambil semua data untuk komoditas tersebut
+  const dataKomoditas = listHarga.filter(h => h.komoditasId === idKomoditasTerbanyak);
   
-  // Urutkan dari tanggal terbaru
-  dataKomoditasTerbanyak.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+  // KELOMPOKKAN BERDASARKAN PASAR (Ambil harga paling baru per pasar)
+  const dataPerPasar = {};
+  dataKomoditas.forEach(h => {
+    // Karena listHarga udah di-sort dari tanggal terbaru, 
+    // data pertama yang masuk ke objek ini adalah data paling baru untuk pasar tersebut
+    if (!dataPerPasar[h.namaPasar]) {
+      dataPerPasar[h.namaPasar] = Number(h.harga) || 0;
+    }
+  });
 
-  if (dataKomoditasTerbanyak.length > 0) {
-    // Ambil tanggal terbaru dari komoditas ini
-    const tanggalTerbaru = dataKomoditasTerbanyak[0].tanggal;
-    
-    // Filter hanya data di tanggal terbaru
-    const dataHariIni = dataKomoditasTerbanyak.filter(h => h.tanggal === tanggalTerbaru);
+  const labelsPasar = Object.keys(dataPerPasar);
+  const valuesPasar = Object.values(dataPerPasar);
 
-    const labelsPasar = dataHariIni.map((h) => h.namaPasar || "-");
-    const valuesPasar = dataHariIni.map((h) => Number(h.harga) || 0);
-
+  if (labelsPasar.length > 0) {
     dashboardChartPasar = window.chartService.renderBarChart(
       "chartPasar", 
       labelsPasar, 
       valuesPasar, 
-      "Harga " + namaKomoditasTerbanyak + " (" + window.formatTanggal(tanggalTerbaru) + ")"
+      "Harga Terbaru " + namaKomoditasTerbanyak
     );
-    
-    // Debugging di console (biar kamu bisa liat prosesnya)
-    console.log("Grafik Pasar di-render dengan data:", dataHariIni);
   }
 }
