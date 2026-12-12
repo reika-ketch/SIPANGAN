@@ -109,7 +109,7 @@ body {
   gap: var(--space-md);
 }
 
-#app-content {
+#appContent {
   flex: 1;
   padding: var(--space-xl);
   overflow-y: auto;
