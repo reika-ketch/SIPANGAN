@@ -4,10 +4,14 @@ function ambilSemuaHargaWithRelasi() {
   const semuaKomoditas = window.getKomoditas() || [];
 
   const pasarMap = {};
-  semuaPasar.forEach((p) => { if (p && p.id) pasarMap[p.id] = p; });
+  semuaPasar.forEach((p) => {
+    if (p && p.id) pasarMap[p.id] = p;
+  });
 
   const komoditasMap = {};
-  semuaKomoditas.forEach((k) => { if (k && k.id) komoditasMap[k.id] = k; });
+  semuaKomoditas.forEach((k) => {
+    if (k && k.id) komoditasMap[k.id] = k;
+  });
 
   const hasil = semuaHarga.map((h) => {
     const pasar = pasarMap[h.pasarId];
@@ -16,8 +20,7 @@ function ambilSemuaHargaWithRelasi() {
       namaPasar: pasar ? pasar.nama : "-",
       kecamatan: pasar ? pasar.kecamatan : "-",
       namaKomoditas: komoditas ? komoditas.nama : "-",
-      kategori: komoditas ? komoditas.kategori : "-",
-      satuan: komoditas ? komoditas.satuan : "-" // <--- INI YANG KURANG TADI
+      kategori: komoditas ? komoditas.kategori : "-"
     });
   });
 
@@ -32,16 +35,26 @@ function ambilHargaById(id) {
 function simpanHargaBaru(dataObj) {
   const hasilValidasi = window.validateHargaForm(dataObj);
   if (!hasilValidasi.isValid) {
-    return { success: false, message: "Data tidak valid", errors: hasilValidasi.errors };
+    return {
+      success: false,
+      message: "Data tidak valid",
+      errors: hasilValidasi.errors
+    };
   }
 
   const semuaHarga = window.getHarga() || [];
   const duplikat = semuaHarga.some(
-    (h) => h.pasarId === dataObj.pasarId && h.komoditasId === dataObj.komoditasId && h.tanggal === dataObj.tanggal
+    (h) =>
+      h.pasarId === dataObj.pasarId &&
+      h.komoditasId === dataObj.komoditasId &&
+      h.tanggal === dataObj.tanggal
   );
 
   if (duplikat) {
-    return { success: false, message: "Data harga untuk pasar, komoditas, dan tanggal ini sudah ada." };
+    return {
+      success: false,
+      message: "Data harga untuk pasar, komoditas, dan tanggal ini sudah ada."
+    };
   }
 
   const payload = Object.assign({}, dataObj, { harga: Number(dataObj.harga) });
@@ -52,16 +65,27 @@ function simpanHargaBaru(dataObj) {
 function perbaruiHarga(id, dataObj) {
   const hasilValidasi = window.validateHargaForm(dataObj);
   if (!hasilValidasi.isValid) {
-    return { success: false, message: "Data tidak valid", errors: hasilValidasi.errors };
+    return {
+      success: false,
+      message: "Data tidak valid",
+      errors: hasilValidasi.errors
+    };
   }
 
   const semuaHarga = window.getHarga() || [];
   const duplikat = semuaHarga.some(
-    (h) => h.id !== id && h.pasarId === dataObj.pasarId && h.komoditasId === dataObj.komoditasId && h.tanggal === dataObj.tanggal
+    (h) =>
+      h.id !== id &&
+      h.pasarId === dataObj.pasarId &&
+      h.komoditasId === dataObj.komoditasId &&
+      h.tanggal === dataObj.tanggal
   );
 
   if (duplikat) {
-    return { success: false, message: "Data harga untuk pasar, komoditas, dan tanggal ini sudah ada." };
+    return {
+      success: false,
+      message: "Data harga untuk pasar, komoditas, dan tanggal ini sudah ada."
+    };
   }
 
   const payload = Object.assign({}, dataObj, { harga: Number(dataObj.harga) });
@@ -78,8 +102,10 @@ function filterHarga(params) {
   const data = window.deepClone(ambilSemuaHargaWithRelasi());
   const opsi = params || {};
   const keywordLower = opsi.keyword ? String(opsi.keyword).toLowerCase().trim() : "";
-  const kecamatanFilter = opsi.kecamatan && opsi.kecamatan !== "Semua" ? opsi.kecamatan : null;
-  const kategoriFilter = opsi.kategori && opsi.kategori !== "Semua" ? opsi.kategori : null;
+  const kecamatanFilter =
+    opsi.kecamatan && opsi.kecamatan !== "Semua" ? opsi.kecamatan : null;
+  const kategoriFilter =
+    opsi.kategori && opsi.kategori !== "Semua" ? opsi.kategori : null;
   const startDate = opsi.startDate || null;
   const endDate = opsi.endDate || null;
 
@@ -88,14 +114,29 @@ function filterHarga(params) {
 
     if (keywordLower) {
       const namaPasar = item.namaPasar ? String(item.namaPasar).toLowerCase() : "";
-      const namaKomoditas = item.namaKomoditas ? String(item.namaKomoditas).toLowerCase() : "";
-      if (!namaPasar.includes(keywordLower) && !namaKomoditas.includes(keywordLower)) return false;
+      const namaKomoditas = item.namaKomoditas
+        ? String(item.namaKomoditas).toLowerCase()
+        : "";
+      if (!namaPasar.includes(keywordLower) && !namaKomoditas.includes(keywordLower)) {
+        return false;
+      }
     }
 
-    if (kecamatanFilter && item.kecamatan !== kecamatanFilter) return false;
-    if (kategoriFilter && item.kategori !== kategoriFilter) return false;
-    if (startDate && item.tanggal < startDate) return false;
-    if (endDate && item.tanggal > endDate) return false;
+    if (kecamatanFilter && item.kecamatan !== kecamatanFilter) {
+      return false;
+    }
+
+    if (kategoriFilter && item.kategori !== kategoriFilter) {
+      return false;
+    }
+
+    if (startDate && item.tanggal < startDate) {
+      return false;
+    }
+
+    if (endDate && item.tanggal > endDate) {
+      return false;
+    }
 
     return true;
   });
